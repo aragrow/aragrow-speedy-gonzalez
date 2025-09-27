@@ -1,0 +1,123 @@
+/* Basic reset for the widget */
+.aragrow-chat-widget {
+  max-width: 720px;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(245,247,250,0.85));
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(12,16,28,0.12);
+  padding: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f1724;
+  border: 1px solid rgba(15,23,36,0.06);
+}
+
+/* header */
+.aragrow-chat-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.aragrow-ai-badge {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg,#6EE7B7,#3B82F6);
+  color: white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  border-radius:5px;
+  box-shadow: 0 6px 18px rgba(59,130,246,0.12);
+}
+.aragrow-headline { font-weight:600; font-size:0.95rem; }
+
+/* messages area */
+.aragrow-chat-messages {
+  min-height: 40px;
+  max-height: 50px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+/* message bubbles */
+.aragrow-msg { max-width: 84%; padding:10px 12px; border-radius: 12px; line-height:1.35; }
+.aragrow-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(90deg,#111827,#1f2937);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.aragrow-msg.assistant {
+  align-self: flex-start;
+  background: linear-gradient(180deg,#fff,#f8fafc);
+  color: #0f1724;
+  border: 1px solid rgba(15,23,36,0.06);
+}
+
+/* typing indicator */
+.aragrow-typing {
+  display: inline-block;
+  width: 40px;
+}
+.aragrow-typing span {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  margin-right:6px;
+  opacity: 0.6;
+  animation: aragrow-bounce 1s infinite;
+}
+.aragrow-typing span:nth-child(2) { animation-delay: .12s; }
+.aragrow-typing span:nth-child(3) { animation-delay: .24s; }
+@keyframes aragrow-bounce {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* results list inside assistant bubble */
+.aragrow-results { margin: 0; padding: 0; list-style: none; }
+.aragrow-results li { padding: 2px 3px; border-radius: 8px; margin-bottom: 6px; background: transparent; transition: background .15s; }
+.aragrow-results li:hover { background: rgba(59,130,246,0.06); }
+.aragrow-results a { color: inherit; text-decoration: none; display:block; }
+
+/* controls (input + button) */
+.aragrow-chat-controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.aragrow-chat-controls input[type="text"] {
+  flex: 1;
+  padding: 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,36,0.06);
+  background: rgba(255,255,255,0.85);
+  outline: none;
+  min-width: 450px;
+  max-width: 550px;
+  width: 100%;
+}
+.aragrow-chat-controls input[type="text"]:focus { 
+    box-shadow: 0 6px 18px rgba(59,130,246,0.08); 
+}
+.aragrow-chat-controls button {
+  border: none;
+  padding: 5px 5px;
+  border-radius: 665px;
+  background: linear-gradient(90deg,#06b6d4,#3b82f6);
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width:640px) {
+  .aragrow-chat-widget { padding:5px; border-radius: 10px; }
+  .aragrow-chat-messages { max-height: 220px; }
+}

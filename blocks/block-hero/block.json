@@ -1,0 +1,59 @@
+{
+  "apiVersion": 2,
+  "name": "aragrow/hero",
+  "title": "Hero",
+  "category": "aragrow",
+  "icon": "cover-image",
+  "description": "A hero section with title, subtitle, background image, and call-to-action button.",
+  "keywords": ["hero", "banner", "call to action"],
+  "version": "1.0.0",
+  "textdomain": "aragrow-speedy-gonzalez",
+  "supports": {
+    "align": true,
+    "anchor": true,
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "background": true,
+      "text": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImage": {
+      "type": "object",
+      "default": null
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    }
+  },
+  "example": {
+    "attributes": {
+      "title": "Welcome to Our Site",
+      "subtitle": "Fast, modern, and responsive WordPress theme",
+      "buttonText": "Get Started",
+      "buttonUrl": "#",
+      "alignment": "center"
+    }
+  }
+}
