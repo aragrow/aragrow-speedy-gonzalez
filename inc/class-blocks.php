@@ -55,7 +55,7 @@ class Aragrow_Blocks {
 
                 // Conditionally assign render_callback for known dynamic blocks based on their name
                 if ( 'aragrow/hero' === $block_name && method_exists( $this, 'render_hero_block' ) ) {
-                    $block_settings['render_callback'] = [$this, 'render_hero_block'];
+                   // $block_settings['render_callback'] = [$this, 'render_hero_block'];
                 }
                 // Add similar conditional logic here for other dynamic blocks as you create their block.json files:
                 // if ( 'aragrow/featured-posts' === $block_name && method_exists( $this, 'render_featured_posts_block' ) ) {

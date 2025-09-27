@@ -6,7 +6,7 @@
 
 $placeholder = __( 'Ask something or search the site…', 'aragrow-speedy-gonzalez' );
 ?>
-<form role="search" method="post" id="searchform" class="aragrow-chat-search-form">
+<form role="search" method="post" id="searchform" class="aragrow-chat-search-form <?php if (is_front_page()): echo('front-page'); endif;?>">
     <!-- Non-JS fallback: normal search input -->
     <noscript>
         <label for="s" class="screen-reader-text"><?php esc_html_e( 'Search for:', 'aragrow-speedy-gonzalez' ); ?></label>
@@ -20,7 +20,8 @@ $placeholder = __( 'Ask something or search the site…', 'aragrow-speedy-gonzal
             <div class="aragrow-ai-badge">AI</div>
             <div class="aragrow-headline"><?php esc_html_e( 'Ask the site', 'aragrow-speedy-gonzalez' ); ?></div>
         </div>
-        <?php if (1 == 0) : ?>
+        
+        <?php if (!is_front_page()): ?>
         <div class="aragrow-chat-messages" id="aragrowChatMessages" tabindex="-1" aria-relevant="additions"></div>
         <?php endif; ?>
 
