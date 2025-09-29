@@ -1,0 +1,43 @@
+/* Base submenu styles */
+.primary-menu .sub-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  min-width: 200px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 9999;
+  border-radius: 4px;
+}
+
+/* Submenu items stacked vertically */
+.primary-menu .sub-menu li {
+  display: block;
+}
+
+/* Submenu links styling */
+.primary-menu .sub-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.primary-menu .sub-menu a:hover,
+.primary-menu .sub-menu a:focus {
+  background-color: #f0f0f0;
+  color: #0073aa;
+}
+
+/* When submenu is open */
+.primary-menu li.menu-item-has-children.submenu-open > .sub-menu {
+  max-height: 500px;
+  transition: max-height 0.4s ease;
+}

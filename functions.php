@@ -20,6 +20,12 @@ define('ARAGROW_THEME_VERSION', '1.0.0');
 define('ARAGROW_THEME_DIR', get_template_directory());
 define('ARAGROW_THEME_URI', get_template_directory_uri());
 
+add_action('init', function() {
+    error_log('ARAGROW_THEME_DIR: ' . (defined('ARAGROW_THEME_DIR') ? ARAGROW_THEME_DIR : 'NOT DEFINED'));
+    error_log('ARAGROW_THEME_URI: ' . (defined('ARAGROW_THEME_URI') ? ARAGROW_THEME_URI : 'NOT DEFINED'));
+    error_log('Blocks dir exists: ' . (is_dir(ARAGROW_THEME_DIR . '/blocks') ? 'YES' : 'NO'));
+});
+
 /**
  * Autoload theme classes
  */
@@ -51,10 +57,11 @@ if ( ! class_exists( 'Aragrow_Theme' ) ) {
             add_action('init', [$this, 'register_blocks']);
 
             // Initialize theme modules
-            new Aragrow_Setup();
-            new Aragrow_Assets();
-            new Aragrow_Blocks();
-            new Aragrow_Customizer();
+            Aragrow_Setup::instance();
+            Aragrow_Assets::instance();
+            Aragrow_Blocks::instance();
+            Aragrow_Customizer::instance();
+            Aragrow_Header::instance();
         }
         
         /**

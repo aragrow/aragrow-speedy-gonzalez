@@ -1,8 +1,8 @@
 {
   "apiVersion": 2,
   "name": "aragrow/hero",
-  "title": "Hero",
-  "category": "aragrow",
+  "title": "Aragrow Hero Block",
+  "category": "design",
   "icon": "cover-image",
   "description": "A hero section with title, subtitle, background image, and call-to-action button.",
   "keywords": ["hero", "banner", "call to action"],

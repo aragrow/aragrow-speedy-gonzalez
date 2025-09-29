@@ -144,32 +144,180 @@ img {
     h3 { font-size: 1.5rem; }
 }
 
-
 /* ==========================================================================
     HEADER
    ==========================================================================*/
 
-/* ==========================================================================
-    LOGO
-   ==========================================================================*/
-.custom-logo {
-    height: var(--logo-height-mobile); /* Default to mobile width */
+/* Header base */
+.site-header {
+    width: 100%;
+    background: #fff;
+    border-bottom: none; /* Removed border for cleaner look */
+    padding: 0 2rem;
+}
+
+/* internal wrapper (use in header markup) */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: 1rem 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Brand area: logo and text horizontally aligned */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Logo */
+.logo .custom-logo, 
+.site-logo img,
+.site-logo svg {
+    max-height: 115px; /* slightly bigger for desktop */
     width: auto;
-    max-width: 100%;
     display: block;
     object-fit: contain;
 }
 
-@media (min-width: 768px) {
-    .custom-logo {
-        height: var(--logo-heigth-tablet);
-    }
+/* Hide site title and description to match logo-only style */
+.site-title,
+.site-description {
+    display: block;
 }
 
-@media (min-width: 1024px) {
-    .custom-logo {
-        height: var(--logo-height-desktop);
-    }
+/* Desktop controls container (nav + search) */
+.desktop-controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+
+/* Navigation menu */
+.desktop-nav .primary-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Nav links */
+.primary-menu a {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #000;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+    margin-left: .5rem;
+}
+
+.primary-menu a:hover,
+.primary-menu a:focus {
+    color: #0073aa;
+    outline: none;
+}
+
+/* Dropdown arrow for menu items with children */
+.primary-menu li.menu-item-has-children > a::after {
+    content: " ▼";
+    font-size: 0.6em;
+    margin-left: 0.25em;
+}
+
+/* Search icon container */
+.header-search {
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+/* Hide mobile toggle on desktop */
+.mobile-toggle {
+    display: none;
+}
+
+/* Mobile panel hidden on desktop */
+.mobile-panel {
+    display: none !important;
+}
+
+/* Accessibility & small interaction helpers */
+[aria-expanded="true"] .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+[aria-expanded="true"] .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Responsive: stack elements vertically on small screens */
+@media (max-width: 768px) {
+  .header-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .branding-and-title {
+    margin-bottom: 1rem;
+  }
+
+  .main-navigation {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .main-navigation ul {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .header-search {
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  .header-bottom-row {
+    margin: 0 1rem 1rem 1rem;
+  }
+
+  /* On small screens show the mobile-panel (it is controlled via aria-hidden attribute).
+     Hide desktop-controls that should only show on larger screens. */
+  .desktop-controls {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  /* Show site title and description on mobile */
+  .site-title,
+  .site-description {
+    display: block;
+  }
+}
+
+/* Larger screens (tablet and up) - show inline nav + search and hide hamburger/panel */
+@media (min-width: 768px) {
+  .mobile-toggle { display: none; }
+  .mobile-panel { display: none !important; }
+  .header-inner { align-items: center; }
+  .brand { flex-shrink: 0; }
+  .desktop-controls { display: block; align-items: left; gap: 2rem; flex-grow: 1; margin-left: 10px}
+  .header-top-row { padding: 1rem 2rem; }
+  .desktop-nav { display: block;  width: 100%; margin-bottom: 2rem}
+  .desktop-search { display: block; width: 100%;}
+  .desktop-nav .primary-menu li {
+    display: inline-block !important;
+    list-style-type:none !important;
+    text-transform:capitalize !important;
+  }
 }
 
 /* ==========================================================================
@@ -236,189 +384,4 @@ img {
 .skip-link:focus {
     left: 6px;
     top: 7px;
-}
-
-/* Header layout: logo + site title + navigation + search on one row, site description below */
-
-/* Container for top row */
-.header-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 2rem;
-}
-
-/* Group logo and site title */
-.branding-and-title {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-shrink: 1;
-}
-
-/* Logo sizing */
-.site-logo img,
-.site-logo svg {
-  max-height: 50px;
-  width: auto;
-  display: block;
-}
-
-/* Site title styling */
-.site-title-link {
-  text-decoration: none;
-  color: inherit;
-}
-
-.site-title {
-  margin: 0;
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 1.2;
-}
-
-/* Ensure nav can show absolutely positioned children */
-#site-navigation,
-.main-navigation {
-  position: relative;
-  overflow: visible; /* important so menus are not clipped */
-}
-
-/* Parent menu items that contain sub-menus must be positioned */
-.primary-menu > li,
-.primary-menu li.menu-item-has-children {
-  position: relative;
-}
-
-/* Submenu base styles (hidden by default) */
-.primary-menu .sub-menu {
-  position: absolute;
-  top: 100%;           /* directly below the parent item */
-  left: 0;
-  display: none;       /* hidden until hover/focus */
-  min-width: 200px;    /* adjust as needed */
-  background: #fff;    /* choose background color */
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-  z-index: 9999;
-  margin: 0;
-  padding: 6px 0;
-  list-style: none;
-  white-space: nowrap; /* keeps items on a single column */
-}
-
-/* Make submenu items stack vertically and fill the submenu */
-.primary-menu .sub-menu li {
-  display: block;
-}
-
-/* Anchor styles inside submenu */
-.primary-menu .sub-menu a {
-  display: block;
-  padding: 8px 16px;
-  color: #917bf1;
-  text-decoration: none;
-}
-
-/* Hover / keyboard focus — show the submenu.
-   focus-within lets keyboard users open the submenu by tabbing */
-.primary-menu li:hover > .sub-menu,
-.primary-menu li:focus-within > .sub-menu {
-  display: block;
-}
-
-/* Nested sub-menus (sub-sub) — appear to the right of parent */
-.primary-menu .sub-menu .sub-menu {
-  top: 0;
-  left: 100%;
-}
-
-/* Optional small visual tweaks */
-.primary-menu .sub-menu a:hover,
-.primary-menu .sub-menu a:focus {
-  background: rgba(57, 31, 31, 0.03);
-}
-
-/* Navigation styles */
-.main-navigation {
-  flex-grow: 1;
-  min-width: 200px;
-}
-
-.main-navigation ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 1.5rem;
-}
-
-.main-navigation li {
-  display: inline-block;
-}
-
-.main-navigation a {
-  text-decoration: none;
-  font-weight: 600;
-  color: #333;
-  font-size: 1rem;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.main-navigation a:hover,
-.main-navigation a:focus {
-  color: #0073aa;
-  outline: none;
-}
-
-/* Search form container */
-.header-search {
-  flex-shrink: 0;
-}
-
-/* Site description below top row */
-.header-bottom-row {
-  margin: 0 2rem 1rem 2rem;
-}
-
-.site-description {
-  margin: 0;
-  font-style: italic;
-  color: #666;
-  font-size: 1rem;
-}
-
-/* Responsive: stack elements vertically on small screens */
-@media (max-width: 768px) {
-  .header-top-row {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem;
-  }
-
-  .branding-and-title {
-    margin-bottom: 1rem;
-  }
-
-  .main-navigation {
-    width: 100%;
-    min-width: auto;
-  }
-
-  .main-navigation ul {
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-  }
-
-  .header-search {
-    margin-top: 1rem;
-    width: 100%;
-  }
-
-  .header-bottom-row {
-    margin: 0 1rem 1rem 1rem;
-  }
 }
